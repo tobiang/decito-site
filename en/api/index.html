@@ -114,48 +114,70 @@
         aria-label="secrets.yaml"
       ><code>decito_api_key: "Bearer dct_…"</code></pre>
       <p>
-        The command goes into <code>configuration.yaml</code>. It sends
-        <code>day</code> and <code>assign_to_maker</code> only when the
-        automation passes them:
+        The command gets a file of its own, <code>rest_command.yaml</code>,
+        beside <code>configuration.yaml</code>. It sends <code>day</code> and
+        <code>assign_to_maker</code> only when the automation passes them:
       </p>
       <pre
         tabindex="0"
         role="group"
-        aria-label="configuration.yaml: rest_command"
-      ><code>rest_command:
-  decito_add_item:
-    url: "https://api.decito.app/functions/v1/items"
-    method: post
-    headers:
-      Authorization: !secret decito_api_key
-    content_type: "application/json"
-    payload: &gt;-
-      {% set p = {"title": title} %}
-      {% if day is defined %}{% set p = p | combine({"day": day}) %}{% endif %}
-      {% if assign_to_maker is defined %}{% set p = p | combine({"assign_to_maker": assign_to_maker}) %}{% endif %}
-      {{ p | to_json }}</code></pre>
+        aria-label="rest_command.yaml"
+      ><code>decito_add_item:
+  url: "https://api.decito.app/functions/v1/items"
+  method: post
+  headers:
+    Authorization: !secret decito_api_key
+  content_type: "application/json"
+  payload: &gt;-
+    {% set p = {"title": title} %}
+    {% if day is defined %}{% set p = p | combine({"day": day}) %}{% endif %}
+    {% if assign_to_maker is defined %}{% set p = p | combine({"assign_to_maker": assign_to_maker}) %}{% endif %}
+    {{ p | to_json }}</code></pre>
       <p>
-        And an automation that calls it when the dishwasher is done. Replace the
-        sensor and its state with your own:
+        <code>configuration.yaml</code> only points to it. If it already has a
+        <code>rest_command:</code> line, add the command to the file that line
+        names instead:
       </p>
       <pre
         tabindex="0"
         role="group"
-        aria-label="configuration.yaml: automation"
-      ><code>automation:
-  - alias: "Dishwasher finished → Decito"
-    triggers:
-      - trigger: state
-        entity_id: binary_sensor.dishwasher_running
-        from: "on"
-        # Which state means "finished" depends on the device.
-        to: "off"
-    actions:
-      - action: rest_command.decito_add_item
-        data:
-          title: "Unload the dishwasher"
-          day: "today"
-          assign_to_maker: true</code></pre>
+        aria-label="configuration.yaml"
+      ><code>rest_command: !include rest_command.yaml</code></pre>
+      <p>
+        Then restart Home Assistant (Settings → System → Restart), and again
+        after every change to these files or to <code>secrets.yaml</code>. Until
+        it restarts, it keeps sending what it read before, and Decito answers
+        <code>key_missing</code> although the files are right.
+      </p>
+      <p>
+        Try the command once before an automation needs it: under Developer
+        tools → Actions, run <code>rest_command.decito_add_item</code> with
+        <code>title: Test</code>. The item arrives in the collection, or the log
+        names why not.
+      </p>
+      <p>
+        And an automation that calls it when the dishwasher is done, in
+        <code>automations.yaml</code>. Replace the sensor and its state with
+        your own:
+      </p>
+      <pre
+        tabindex="0"
+        role="group"
+        aria-label="automations.yaml"
+      ><code>- id: decito_dishwasher_finished
+  alias: "Dishwasher finished → Decito"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.dishwasher_running
+      from: "on"
+      # Which state means "finished" depends on the device.
+      to: "off"
+  actions:
+    - action: rest_command.decito_add_item
+      data:
+        title: "Unload the dishwasher"
+        day: "today"
+        assign_to_maker: true</code></pre>
       <p>
         When Decito refuses a call, Home Assistant shows it under Settings →
         System → Logs. What each call did is shown on the key’s page in the app;
@@ -287,7 +309,11 @@ Content-Type: application/json
           so too.
         </dd>
         <dt><code>key_missing</code> · 401</dt>
-        <dd>No <code>Authorization: Bearer …</code> header.</dd>
+        <dd>
+          No <code>Authorization: Bearer …</code> header. In Home Assistant: the
+          secret lacks the word <code>Bearer</code>, or Home Assistant has not
+          been restarted since it changed.
+        </dd>
         <dt><code>key_unknown</code> · 401</dt>
         <dd>No such key, often a copying mistake.</dd>
         <dt><code>key_revoked</code> · 401</dt>

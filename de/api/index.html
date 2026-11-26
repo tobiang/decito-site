@@ -112,48 +112,73 @@
         aria-label="secrets.yaml"
       ><code>decito_api_key: "Bearer dct_…"</code></pre>
       <p>
-        In die <code>configuration.yaml</code> der Befehl. Er schickt
+        Der Befehl bekommt eine eigene Datei, <code>rest_command.yaml</code>,
+        neben der <code>configuration.yaml</code>. Er schickt
         <code>day</code> und <code>assign_to_maker</code> nur mit, wenn die
         Automation sie übergibt:
       </p>
       <pre
         tabindex="0"
         role="group"
-        aria-label="configuration.yaml: rest_command"
-      ><code>rest_command:
-  decito_add_item:
-    url: "https://api.decito.app/functions/v1/items"
-    method: post
-    headers:
-      Authorization: !secret decito_api_key
-    content_type: "application/json"
-    payload: &gt;-
-      {% set p = {"title": title} %}
-      {% if day is defined %}{% set p = p | combine({"day": day}) %}{% endif %}
-      {% if assign_to_maker is defined %}{% set p = p | combine({"assign_to_maker": assign_to_maker}) %}{% endif %}
-      {{ p | to_json }}</code></pre>
+        aria-label="rest_command.yaml"
+      ><code>decito_add_item:
+  url: "https://api.decito.app/functions/v1/items"
+  method: post
+  headers:
+    Authorization: !secret decito_api_key
+  content_type: "application/json"
+  payload: &gt;-
+    {% set p = {"title": title} %}
+    {% if day is defined %}{% set p = p | combine({"day": day}) %}{% endif %}
+    {% if assign_to_maker is defined %}{% set p = p | combine({"assign_to_maker": assign_to_maker}) %}{% endif %}
+    {{ p | to_json }}</code></pre>
       <p>
-        Und eine Automation, die ihn aufruft, wenn die Spülmaschine fertig ist.
-        Sensor und Zustand ersetzt du durch deine eigenen:
+        Die <code>configuration.yaml</code> verweist nur darauf. Steht dort
+        schon eine Zeile <code>rest_command:</code>, kommt der Befehl
+        stattdessen in die Datei, die sie nennt:
       </p>
       <pre
         tabindex="0"
         role="group"
-        aria-label="configuration.yaml: Automation"
-      ><code>automation:
-  - alias: "Spülmaschine fertig → Decito"
-    triggers:
-      - trigger: state
-        entity_id: binary_sensor.spuelmaschine_laeuft
-        from: "on"
-        # Welcher Zustand „fertig“ heißt, hängt vom Gerät ab.
-        to: "off"
-    actions:
-      - action: rest_command.decito_add_item
-        data:
-          title: "Spülmaschine ausräumen"
-          day: "today"
-          assign_to_maker: true</code></pre>
+        aria-label="configuration.yaml"
+      ><code>rest_command: !include rest_command.yaml</code></pre>
+      <p>
+        Danach Home Assistant neu starten (Einstellungen → System → Neu
+        starten), und wieder nach jeder Änderung an diesen Dateien oder an der
+        <code>secrets.yaml</code>. Bis dahin schickt es, was es vorher gelesen
+        hat, und Decito antwortet <code>key_missing</code>, obwohl die Dateien
+        stimmen.
+      </p>
+      <p>
+        Probier den Befehl einmal aus, bevor eine Automation ihn braucht: unter
+        Entwicklerwerkzeuge → Aktionen
+        <code>rest_command.decito_add_item</code> mit
+        <code>title: Test</code> ausführen. Der Eintrag kommt in der Sammlung
+        an, oder das Protokoll sagt, warum nicht.
+      </p>
+      <p>
+        Und eine Automation, die ihn aufruft, wenn die Spülmaschine fertig ist,
+        in der <code>automations.yaml</code>. Sensor und Zustand ersetzt du
+        durch deine eigenen:
+      </p>
+      <pre
+        tabindex="0"
+        role="group"
+        aria-label="automations.yaml"
+      ><code>- id: decito_spuelmaschine_fertig
+  alias: "Spülmaschine fertig → Decito"
+  triggers:
+    - trigger: state
+      entity_id: binary_sensor.spuelmaschine_laeuft
+      from: "on"
+      # Welcher Zustand „fertig“ heißt, hängt vom Gerät ab.
+      to: "off"
+  actions:
+    - action: rest_command.decito_add_item
+      data:
+        title: "Spülmaschine ausräumen"
+        day: "today"
+        assign_to_maker: true</code></pre>
       <p>
         Lehnt Decito einen Aufruf ab, steht das in Home Assistant unter
         Einstellungen → System → Protokolle. Was jeder Aufruf bewirkt hat, zeigt
@@ -300,7 +325,11 @@ Content-Type: application/json
           es auch.
         </dd>
         <dt><code>key_missing</code> · 401</dt>
-        <dd>Kein <code>Authorization: Bearer …</code>-Header.</dd>
+        <dd>
+          Kein <code>Authorization: Bearer …</code>-Header. In Home Assistant:
+          Im Secret fehlt das Wort <code>Bearer</code>, oder Home Assistant
+          wurde seit der Änderung nicht neu gestartet.
+        </dd>
         <dt><code>key_unknown</code> · 401</dt>
         <dd>Diesen Schlüssel gibt es nicht, oft ein Kopierfehler.</dd>
         <dt><code>key_revoked</code> · 401</dt>

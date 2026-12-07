@@ -96,32 +96,33 @@
         <h2 id="konto">Account and sign-in</h2>
         <p>
           You can use Decito <strong>without an email address</strong>: in that
-          case, an account is created that consists of nothing more than a
-          random identifier and a code that, in the app, only you see (see
-          <a href="#rechte">Your rights</a>). If you sign in via magic link,
+          case an account is created that consists of nothing more than a random
+          identifier and a code that only you see in the app (see
+          <a href="#rechte">Your rights</a>). If you sign in with a magic link,
           your <strong>email address</strong> is stored as well. When you share
           a list or join one, you also choose a <strong>display name</strong>;
-          the app does not ask for it before then, because only then does anyone
-          see it, and without it nobody in a shared list would know who a
-          contribution came from. What you enter there is up to you — a first
+          the app does not ask for it before then. The members of your shared
+          lists see it, so they know who a contribution came from, and so does
+          anyone who opens an invitation from you while it is valid, so it is
+          clear who it comes from. What you enter there is up to you — a first
           name is enough, as is a nickname; it does not have to be your name.
-          The app also transmits your device’s <strong>time zone</strong> — its
-          name, such as “Europe/Berlin”, and its offset from UTC —, so that
-          “today” is your calendar day and not the server’s, across a
-          daylight-saving change too.
+          The app also transmits your device’s <strong>time zone</strong>, so
+          that “today” is your calendar day and not the server’s. The members of
+          your lists also see its offset from UTC and which version of the terms
+          you have accepted.
         </p>
         <p>
           Optionally, you can give your profile a <strong>color</strong> and a
           <strong>symbol</strong>; the others see both next to your name in your
           shared lists, along with when your account was created. Equally
           optionally, you choose a <strong>federal state</strong>: it determines
-          which public holidays and school holidays apply under “Allowed days”
-          in your lists, and with it the app tells you on Home and in “Plans”
-          what kind of day it is. If a public holiday applies there only in part
-          of the state, you decide yourself whether it counts for you — only
-          that choice is then stored, never your place of residence. The members
-          of your lists see your federal state, because it determines when
-          entries in them come back.
+          which public holidays and school holidays apply to you — such as on
+          which days entries in your lists may come back, and which holidays the
+          app names for you. If a public holiday applies there only in part of
+          the state, you decide yourself whether it counts for you — only that
+          choice is then stored, never your place of residence. The members of
+          your lists see your federal state, because it determines when entries
+          in them come back.
         </p>
         <p>
           The app asks for nothing more: using it on your own requires no
@@ -147,13 +148,12 @@
           with its contents.
           <strong>Every launch of the app resets this period</strong>, as soon
           as the app reaches the server in doing so — opening it is enough. So
-          does ticking off or postponing an entry from the home screen widget or
-          from a notification. For this purpose, I store when the account was
-          last used this way (to the nearest half day). The app reminds you in
-          good time and several times beforehand, and consistently offers to add
-          and confirm an email address; after that, the period no longer
-          applies, and the time is no longer updated — the last one stored
-          remains.
+          does ticking off or postponing an entry from a widget or a
+          notification. For this purpose, I store when the account was last used
+          this way (to the nearest half day). The app reminds you in good time
+          and several times beforehand, and consistently offers to add and
+          confirm an email address; after that, the period no longer applies,
+          and the time is no longer updated — the last one stored remains.
         </p>
         <p>
           Legal basis: Art. 6(1)(b) GDPR (provision of the features you
@@ -251,9 +251,9 @@
           who completed it and, if someone else ticked it off, that person too.
         </p>
         <p>
-          Only on your device, the app keeps for this which thank-yous and
-          thanks lines you have already seen or hidden and when you last opened
-          the app; this information does not leave your device.
+          What the app needs about your use for this — such as which thank-yous
+          you have already seen or hidden — it keeps only on your device; it
+          does not leave the device.
         </p>
         <p>
           Legal basis: for a thank-you, Art. 6(1)(b) GDPR; for who did what with
@@ -290,11 +290,12 @@
           revoke the key.
         </p>
         <p>
-          I log what a key's calls do — the time, the outcome, the item touched
-          —, so you can see what it did and so that a leaked key is slowed down.
-          Repeated refusals are summarised; a call with an unknown key is not
-          logged at all. The log holds no IP address and no program identifier;
-          Supabase records them, as for any connection, in its access logs (see
+          I log what a key's calls do — such as the time, the outcome and the
+          item touched —, so you can see what it did and so that a leaked key is
+          slowed down. Repeated refusals are summarised; a call with an unknown
+          key is not logged at all. The log holds no IP address and no program
+          identifier; Supabase records them, as for any connection, in its
+          access logs (see
           <a href="#konto">Account and sign-in</a>).
         </p>
         <p>
@@ -324,53 +325,47 @@
         <h2 id="geraet">On your device</h2>
         <p>
           The app keeps a local copy of your data so that it can show something
-          immediately after launch, along with settings such as sorting and
-          display, and the sign-in session. Personal intentions such as food
-          focus and mindful shopping also stay on the device and do not reach
-          the server. For tag suggestions, a language model is downloaded once
-          from the file storage at Supabase (see
-          <a href="#empfaenger">Recipients</a>) and then run
+          immediately after launch, along with the sign-in session, your
+          settings and what it remembers for using it — such as sorting and
+          display, what you last printed or which entries the pinboard should no
+          longer suggest to you. Personal intentions, such as a food focus, also
+          stay on the device and do not reach the server. For tag suggestions, a
+          language model is downloaded once from the file storage at Supabase
+          (see <a href="#empfaenger">Recipients</a>) and then run
           <strong>exclusively on the device</strong>. The suggestion feature can
-          be turned off in the settings.
+          be turned off.
         </p>
         <p>
           When you print something, the app lays out the page on your device and
           hands it to your operating system’s print function; which printer or
-          service you choose there is up to you, and nothing reaches me. Only on
-          your device does the app remember which list you last printed, so that
-          you can later tick it off from the paper, how you last printed it, and
-          which entries the pinboard should no longer suggest to you.
+          service you choose there is up to you, and nothing reaches me.
         </p>
         <p>
-          If you want to take text from a photo, the app uses your device’s text
-          recognition — on Android, that of Google Play services (ML Kit), whose
-          recognition model the operating system downloads from Google as
-          needed; on iOS, the one Apple ships with the system, for which nothing
-          is downloaded. The recognition itself runs
-          <strong>exclusively on the device</strong>, the photo does not leave
-          it for this, and none of this happens without your action: the feature
-          becomes active only when you invoke it.
+          Text recognition in photos and scanning an invitation’s QR code run
+          <strong>exclusively on the device</strong> and only when you invoke
+          them; the camera opens only for that process and closes again
+          afterwards. The images do not leave your device for this;
+          <strong>no image of the QR code is stored</strong>, and only the
+          invitation ID in it is used. On Android, both are recognised by a
+          model from Google (ML Kit) that ships inside the app; on iOS, by the
+          system functions Apple ships — so both also work on a device without
+          Google Play services.
         </p>
         <p>
-          To follow an invitation, you can scan the QR code on the inviting
-          person’s device with the camera. The camera is opened only for this
-          process and closed again afterwards. Recognizing the code is handled
-          by your device’s built-in capabilities — on Android, Google Play
-          services (ML Kit), which download the recognition model from Google as
-          needed; on iOS, the system functions supplied by Apple, for which
-          nothing is downloaded. In both cases, the analysis runs
-          <strong>exclusively on the device</strong>,
-          <strong>no image is stored and none is transmitted</strong>, and only
-          the invitation ID contained in the code is used.
+          The camera you photograph pages with is provided by your operating
+          system: on Android, Google Play services, which download its model
+          from Google as needed; on iOS, Apple’s system functions. On Android it
+          therefore requires Google Play services; without them, you add pages
+          from photos in your gallery.
         </p>
+
         <p>
-          If you turn it on (“Remember email on this device”, off to begin
-          with), the app keeps your email address on the device after you sign
-          out, so that sign-in can offer it to you again. It is only ever shown
-          shortened. It is kept in the device’s protected key store, does not
-          leave the device for this, and does not move to another device with a
-          backup. You can have it forgotten at any time on the sign-in screen or
-          in your account; deleting your account removes it as well.
+          Only if you turn it on does the app keep your email address on the
+          device after you sign out, so that sign-in can offer it to you again.
+          It is only ever shown shortened. It is kept in the device’s protected
+          key store, does not leave the device for this, and does not move to
+          another device with a backup. You can have it forgotten at any time;
+          deleting your account removes it as well.
         </p>
         <p>
           None of this serves analysis or re-identification; all of it is
@@ -390,10 +385,10 @@
         <h2 id="links">Entries with a link</h2>
         <p>
           If you share a link from another app to Decito, type one in, or have
-          an entry reloaded from its source, Decito accesses that address
+          an entry reloaded from its source, Decito accesses that address — or
+          an interface of the same provider —
           <strong>directly from your device</strong> to determine the title and
-          preview image; for IMDb links, it accesses IMDb’s suggestion interface
-          instead of the page. In doing so, the website accessed learns
+          preview image. In doing so, the website accessed learns
           <strong>your IP address</strong> and a generic browser identifier
           (user agent), just as with any access in a browser. No intermediate
           server is used, and I receive no data through this.
@@ -417,36 +412,34 @@
 
         <h2 id="karte">The map</h2>
         <p>
-          A collection for going out or for activities can show its entries on a
-          map. The app loads the map image and its fonts from the file storage
-          at <strong>Supabase</strong> (see
-          <a href="#empfaenger">Recipients</a>); in doing so, Supabase learns
-          your device’s IP address and which part of the map it loads, as with
-          any other access. No map provider such as Google is involved, and your
-          location is requested only when you tap “My location” on the map: it
-          is shown there, stays on your device and is neither stored nor sent.
+          A collection of places can show its entries on a map. The app loads
+          the map material from the file storage at
+          <strong>Supabase</strong> (see <a href="#empfaenger">Recipients</a>);
+          in doing so, Supabase learns your device’s IP address and which part
+          of the map it loads, as with any other access. No map provider such as
+          Google is involved, and your location is requested only when you tap
+          “My location” on the map: it is shown there, stays on your device and
+          is neither stored nor sent.
         </p>
         <p>
-          If an entry only has an address, you can bring it onto the map with
-          <strong>“Find with Apple Maps”</strong> or
-          <strong>“Find with Google”</strong>. Only then does the app send the
-          addresses of those entries to your operating system’s location service
-          — on an iPhone to <strong>Apple</strong>, on Android to the service
-          your device provides for it, usually <strong>Google</strong>
-          — together with your device’s IP address. The app writes the
-          coordinates it finds as a line into the entry’s text, where every
-          member of the collection sees them. Without that tap, no address is
-          looked up.
+          If an entry only has an address, you can bring it onto the map with a
+          tap. Only then does the app send the addresses of those entries to
+          your operating system’s location service — on an iPhone to
+          <strong>Apple</strong>, on Android to the service your device provides
+          for it, usually <strong>Google</strong> — together with your device’s
+          IP address. The app stores the coordinates it finds with the entry,
+          where every member of the collection sees them. Without that tap, no
+          address is looked up.
         </p>
         <p>Legal basis: Art. 6(1)(b) GDPR.</p>
 
         <h2 id="benachrichtigungen">Notifications</h2>
         <p>
-          The notices before an unused account without an e-mail address is
-          deleted are generated by the device itself; nothing leaves the device
-          for them. A timer from a recipe step is handed, on your tap, with its
-          label to your device’s clock, which runs it from then on — this too
-          stays on the device.
+          The notices before an unused account without an email address is
+          deleted are generated by your device itself; nothing leaves the device
+          for them. A timer from a recipe step is handed, on your tap, to your
+          device’s clock, which runs it from then on — this too stays on the
+          device.
         </p>
         <p>
           <strong>Push notifications</strong> — when something that concerns you
@@ -455,20 +448,21 @@
           today — exist only if you turn them on for a device. That device then
           registers with Google’s Firebase Cloud Messaging, which creates a
           device identifier (the Firebase installation ID) that I store together
-          with your account, the sign-in under which you switched them on and
-          the kinds of notification your version of the app can show.
+          with your account and the sign-in under which you switched them on. On
+          Android this requires Google Play services, or a replacement that
+          delivers Firebase Cloud Messaging; without them, no push notifications
+          arrive, reminders included.
         </p>
         <p>
           <strong>Reminders</strong> are set by you, for one entry or for every
-          entry of a list, and for you alone — on its day, the evening before or
-          an hour ahead, say. Nobody else in the list sees them. For this I
-          store which entry or list, how long before and at what time they
-          should come, and who the entry was assigned to when you set the
-          reminder up. If someone else has taken it over since, it comes without
-          sound and names who has it now. I also note when a reminder last came,
-          so none appears twice and one that no longer applies disappears from
-          your devices again. The entry’s title, and that name where there is
-          one, travel sealed, as described below.
+          entry of a list, and for you alone. Nobody else in the list sees them.
+          For this I store what you set up — such as for which entry and when it
+          should come —, who the entry was assigned to when you set it up, and
+          when a reminder came, so none appears twice and one that no longer
+          applies disappears from your devices. If the duty is now with someone
+          other than at setup — for a reminder for the whole list, with anyone
+          at all —, the reminder says so and names that person. The entry’s
+          title and that name travel sealed, as described below.
         </p>
         <p>
           A notification carries <strong>no content, only identifiers</strong> —
@@ -480,8 +474,10 @@
           creates a key pair and gives me only the public half; I encrypt the
           text for exactly that device, and only its private key, which never
           leaves the device, can open it. Google and Apple carry it but cannot
-          read it. Notifications to others name you at most by your random
-          identifier — even if you have not turned push notifications on
+          read it. Notifications to others name you unsealed at most by your
+          random identifier, and by your name only sealed and only to members of
+          the list who see it anyway — such as when a reminder says an entry is
+          now with you —, even if you have not turned push notifications on
           yourself. So that I tell you nothing twice and can take back an
           outdated notification, I keep what I have told you. Google and — on an
           iPhone, where Google delivers the notification through Apple — Apple
@@ -606,13 +602,13 @@
           obligations for online platforms therefore do not apply.
         </p>
         <p>
-          I store the report, the title and image address of the reported entry
-          and the IDs of the reporting and the uploading person; for a report by
-          email, additionally the name and email address of the reporting
-          person, which Art. 16(2) DSA requires for an actionable report —
-          except for reports about the sexual abuse of children, which can be
-          made without a name. In addition, a moderation log is kept for every
-          measure.
+          I store the report, details of the reported entry — such as its title
+          and image address — and the IDs of the reporting and the uploading
+          person; for a report by email, additionally the name and email address
+          of the reporting person, which Art. 16(2) DSA requires for an
+          actionable report — except for reports about the sexual abuse of
+          children, which can be made without a name. In addition, a moderation
+          log is kept for every measure.
         </p>
         <p>
           <strong
@@ -642,21 +638,18 @@
           you tap Send yourself.
         </p>
         <p>
-          With an entry, the following is stored: your text; for an error
-          report, the error message and the technical trace (stack trace)
-          together with the place in the app last opened; in addition, technical
-          details of the app and device — such as the app version and build
-          type, install source, operating system, device model, language, time
-          zone and whether notifications are allowed, but no device identifier —
-          as well as your account ID.
+          With an entry, the following is stored: your text and your account ID;
+          for an error report, details of the error — such as the error message
+          and the place in the app last opened —; in addition, technical details
+          of the app and device — such as the app version, operating system and
+          device model, but no device identifier.
         </p>
         <p>
           You can see your entries again in the app, together with any response
-          from me (under review, resolved or declined, with at most one note).
-          You can mark any entry as resolved and delete it at any time; when
-          your account is deleted, all your entries disappear. Legal basis: Art.
-          6(1)(f) GDPR — legitimate interest in a working product, with the
-          transmission always initiated by you.
+          from me. You can delete any entry at any time; when your account is
+          deleted, all your entries disappear. Legal basis: Art. 6(1)(f) GDPR —
+          legitimate interest in a working product, with the transmission always
+          initiated by you.
         </p>
 
         <h2 id="e-mail">When you write to me</h2>
@@ -714,9 +707,10 @@
           </li>
           <li>
             Local data on the device: until uninstallation or until you clear
-            the app’s storage; the names of the upcoming days, what you printed
-            and what the pinboard should not suggest also as soon as you sign
-            out.
+            the app’s storage; the local copy of your data and what the app
+            remembers for your account — such as what you printed or a food
+            focus — already when you sign out; settings such as the display
+            stay.
           </li>
           <li>
             Device identifier for push notifications: for as long as they are
@@ -754,11 +748,10 @@
 
         <h2 id="loeschen">Deleting your account</h2>
         <p>
-          You can delete your account yourself in the app under “Account” (the
-          person icon at the top of the home screen); image files from lists
-          deleted along with it are gone by the following day at the latest. The
-          account, profile and your content are removed — with the exception of
-          the records described under
+          You can delete your account yourself in the app; image files from
+          lists deleted along with it are gone by the following day at the
+          latest. The account, profile and your content are removed — with the
+          exception of the records described under
           <a href="#moderation">Reports and moderation</a>. What you added to
           shared lists — including your own lists that pass to a member — stays
           in those lists and is shown there without your name, because the other
@@ -774,11 +767,10 @@
         </p>
         <p>
           An account without an email address is also deleted when you use it to
-          sign in to an existing account (“Sign in with an existing account” or
-          “Sign in there”): afterwards no device could reach it any more. If it
-          holds nothing yet, this happens without a question; otherwise the app
-          first shows you what is deleted and which lists pass on. The two
-          accounts are not merged.
+          sign in to an existing account: afterwards no device could reach it
+          any more. If it holds nothing yet, this happens without a question;
+          otherwise the app first shows you what is deleted and which lists pass
+          on. The two accounts are not merged.
         </p>
         <p>
           Lists that <strong>belong to you</strong> and still have someone else
@@ -871,10 +863,9 @@
           identify you without additional information; in that case, Art. 15–20
           GDPR apply only insofar as you provide the missing information (Art.
           11(2) GDPR). That is <strong>this account’s code</strong>, which the
-          app shows under “Account” — give it to me, and your request can be
-          answered. The earlier “ID” that older versions of the app show is no
-          longer enough, because it also reaches the members of your shared
-          lists.
+          app shows in your account — give it to me, and your request can be
+          answered. The identifier the members of your shared lists also see is
+          not enough for this.
         </p>
         <p>
           You can also lodge a complaint with a supervisory authority, in

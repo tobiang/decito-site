@@ -1,12 +1,15 @@
 <!doctype html>
 <!-- adr-0493: one static page answers every Share Link. It cannot know what a
      link names (the fragment never reaches a server), so it says nothing
-     about it. Store badges are deferred until the app is publicly listed. -->
+     about it. Store badges are deferred until the app is publicly listed.
+     adr-0895: a sign-in link lands here too when the phone opened it in the
+     browser instead of the app; the script below offers it to the app. -->
 <html lang="de">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
     <meta name="description" content="Dieser Link öffnet sich in Decito." />
     <title>Decito</title>
     <link rel="stylesheet" href="../style.css" />
@@ -14,9 +17,54 @@
   <body>
     <main>
       <a class="back" href="../">← Decito</a>
-      <h1>Dieser Link öffnet sich in Decito.</h1>
-      <p>Decito ist bald verfügbar.</p>
-      <p lang="en">This link opens in Decito. Decito is coming soon.</p>
+      <div id="share">
+        <h1>Dieser Link öffnet sich in Decito.</h1>
+        <p>Decito ist bald verfügbar.</p>
+        <p lang="en">This link opens in Decito. Decito is coming soon.</p>
+      </div>
+      <div id="sign-in" hidden>
+        <h1>Dein Anmelde-Link</h1>
+        <p><a id="open" href="">In Decito öffnen</a></p>
+        <p>
+          Er funktioniert nur auf dem Handy, auf dem du ihn angefordert hast.
+        </p>
+        <p lang="en">
+          Your sign-in link: <a id="open-en" href="">open in Decito</a>. It only
+          works on the phone you asked for it on.
+        </p>
+      </div>
+      <div id="sign-in-failed" hidden>
+        <h1>Dieser Anmelde-Link gilt nicht mehr.</h1>
+        <p>Fordere in Decito einen neuen an.</p>
+        <p lang="en">
+          This sign-in link has expired. Ask Decito for a new one.
+        </p>
+      </div>
     </main>
+    <script>
+      (() => {
+        // Only the PKCE code is passed on: without the verifier that stayed
+        // on the phone which asked, it is worth nothing to whatever app holds
+        // the scheme. Of the fragment, where tokens could ride, only the
+        // presence of an error is read: GoTrue words an expired link there.
+        const query = new URLSearchParams(location.search);
+        const fragmentError = new URLSearchParams(location.hash.slice(1)).has(
+          "error",
+        );
+        const code = query.get("code");
+        const show = (id) => {
+          document.getElementById("share").hidden = true;
+          document.getElementById(id).hidden = false;
+        };
+        if (code && /^[A-Za-z0-9-]{1,128}$/.test(code)) {
+          const href = "decito://auth/callback?code=" + code;
+          document.getElementById("open").href = href;
+          document.getElementById("open-en").href = href;
+          show("sign-in");
+        } else if (code !== null || query.has("error") || fragmentError) {
+          show("sign-in-failed");
+        }
+      })();
+    </script>
   </body>
 </html>

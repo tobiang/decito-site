@@ -2,7 +2,8 @@
 # Full policy, including what is in scope and the safe-harbour terms:
 # https://decito.app/security/
 
-Contact: mailto:hello@splash.green
+Contact: mailto:security@decito.app
+Contact: mailto:hello@decito.app
 Expires: 2027-08-31T00:00:00.000Z
 Preferred-Languages: en, de
 Canonical: https://decito.app/.well-known/security.txt

@@ -23,7 +23,7 @@
           >Datenschutzerklärung</a
         >.
       </p>
-      <p class="meta">Last updated: December 8, 2026</p>
+      <p class="meta">Last updated: December 9, 2026</p>
 
       <div class="doc">
         <h2 id="verantwortlicher">Controller</h2>
@@ -104,12 +104,13 @@
           the app does not ask for it before then. The members of your shared
           lists see it, so they know who a contribution came from, and so does
           anyone who opens an invitation from you while it is valid, so it is
-          clear who it comes from. What you enter there is up to you — a first
-          name is enough, as is a nickname; it does not have to be your name.
-          The app also transmits your device’s <strong>time zone</strong>, so
-          that “today” is your calendar day and not the server’s. The members of
-          your lists also see its offset from UTC and which version of the terms
-          you have accepted.
+          clear who it comes from, and anyone connected with you by QR (see
+          <a href="#verbinden">Connecting by QR</a>). What you enter there is up
+          to you — a first name is enough, as is a nickname; it does not have to
+          be your name. The app also transmits your device’s
+          <strong>time zone</strong>, so that “today” is your calendar day and
+          not the server’s. The members of your lists also see its offset from
+          UTC and which version of the terms you have accepted.
         </p>
         <p>
           Optionally, you can give your profile a <strong>color</strong> and a
@@ -209,11 +210,11 @@
         <p>
           Time off you enter in the holiday calendar — for example its title,
           its days and a note — is visible to you and to those you ask along who
-          say yes. You can only ask people you share a list with; someone asked
-          sees, before answering, only what the answer needs — for example who
-          is asking, the title and the days. Time off reveals when someone is
-          away from home; that is why nobody else sees it, not even the other
-          members of your lists.
+          say yes. You can only ask people you share a list with or are
+          connected with by QR; someone asked sees, before answering, only what
+          the answer needs — for example who is asking, the title and the days.
+          Time off reveals when someone is away from home; that is why nobody
+          else sees it, not even the other members of your lists.
         </p>
         <p>
           What you write in a free text field or upload as an image is your
@@ -274,17 +275,42 @@
         <h2 id="kopie">Sending a copy</h2>
         <p>
           You can send a copy of an entry to someone you share at least one list
-          with. For this I store who sent it to whom and when, which entry it
-          comes from, and a copy of its content kept apart from the entry — such
-          as its title, notes and photo.
+          with or are connected with by QR. For this I store who sent it to whom
+          and when, which entry it comes from, and a copy of its content kept
+          apart from the entry — such as its title, notes and photo.
         </p>
         <p>
           Only the two of you can see the copy, and the person receiving it only
-          while you share a list. It is not public and gives no access to the
+          while you are connected. It is not public and gives no access to the
           original entry or its list. If the other person keeps it, it becomes
           an ordinary entry in one of their lists (see
           <a href="#inhalte">Content you create</a>), which belongs to them and
           stays even if you delete your account.
+        </p>
+        <p>Legal basis: Art. 6(1)(b) GDPR.</p>
+
+        <h2 id="verbinden">Connecting by QR</h2>
+        <p>
+          If you show someone a QR code to connect in person and they scan it
+          and agree, you are connected, even without a list in common: you can
+          then invite each other to lists, ask about a time off and send copies.
+          For this I store who is connected with whom, since when and through
+          whose code, and the short-lived codes themselves; a code carries a
+          random identifier, not your account’s.
+        </p>
+        <p>
+          Before connecting, the person scanning sees who shows the code — such
+          as display name, profile colour and symbol, and since when the profile
+          exists. Everyone you are connected with sees the same afterwards. They
+          do not see your lists because of it.
+        </p>
+        <p>
+          Either side can end the connection with “No longer connected”; the
+          other person gets no message about it. So that they cannot simply
+          connect again, I record that you ended it, until you scan a code of
+          theirs yourself or either account is deleted. This record does not
+          appear in an access request by the other person, because it would
+          reveal your decision (Art. 15(4) GDPR).
         </p>
         <p>Legal basis: Art. 6(1)(b) GDPR.</p>
 
@@ -691,8 +717,14 @@
           <li>A thank-you: 30 days, and immediately with your account.</li>
           <li>
             A sent copy: until it is kept, declined or taken back, at most 30
-            days; sooner if you no longer share a list or either of you deletes
+            days; sooner if you are no longer connected or either of you deletes
             their account.
+          </li>
+          <li>
+            A QR code to connect: valid for two minutes, deleted a day later at
+            the latest. A connection by QR: until either side ends it or an
+            account is deleted; the record that you ended it, as long as
+            described under <a href="#verbinden">Connecting by QR</a>.
           </li>
           <li>
             Who did what with an entry: what shows the past week’s work — such

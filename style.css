@@ -381,6 +381,11 @@ body.home {
   body.home a {
     cursor: pointer;
   }
+
+  /* The tile is the store's picture, not paper: the pen does not write on it. */
+  .ink body.home .tile {
+    cursor: default;
+  }
 }
 
 /* The ink the pen leaves. Above the paper and the words, and deaf to the
@@ -410,7 +415,8 @@ body.home {
   animation: none;
 }
 
-.no-intro .sig path {
+.no-intro .sig path,
+.no-intro .tile path {
   animation: none;
   stroke-dasharray: none;
   stroke-dashoffset: 0;
@@ -590,6 +596,26 @@ body.home footer {
   margin-top: var(--gap-block);
 }
 
+/* The app as a store and a home screen show it, at a home screen's size, so
+   it can be held up against either. Not a link: there is nowhere public to
+   install from yet. Its look is generated (tool/app_icon/generate.py); only
+   its size and its entrance live here. */
+.tile {
+  display: block;
+  width: 60px;
+  height: 60px;
+  margin: 0 auto var(--gap-detail);
+}
+
+/* On dark paper the dark face is the paper's own colour: a hairline in the
+   page's edge tone keeps it a square rather than loops floating loose. */
+@media (prefers-color-scheme: dark) {
+  .tile {
+    border-radius: 20%;
+    box-shadow: 0 0 0 1px var(--edge);
+  }
+}
+
 .state {
   margin: 0 0 var(--gap-related);
   color: var(--meta);
@@ -663,6 +689,22 @@ body.home footer {
   .sig .s3 {
     animation-duration: 560ms;
     animation-delay: 1020ms;
+  }
+
+  /* The last stroke of the entrance: once the footer has inked in, the same
+     pen inks the icon's two loops, back first, front overlapping it — so the
+     signature ends in the mark a visitor will look for. */
+  .tile path {
+    stroke-dasharray: 100;
+    animation: sign 1s cubic-bezier(0.3, 0.7, 0.4, 1) backwards;
+  }
+  .tile .loop-back {
+    animation-duration: 520ms;
+    animation-delay: 2000ms;
+  }
+  .tile .loop-front {
+    animation-duration: 600ms;
+    animation-delay: 2140ms;
   }
 }
 
